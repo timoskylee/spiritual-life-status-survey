@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>属灵生命自测问卷</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f7f9fa; color: #333; line-height: 1.6; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #2c3e50; font-size: 24px; margin-bottom: 10px; }
+        .instructions { background: #f1f8ff; padding: 15px; border-left: 4px solid #3498db; margin-bottom: 30px; font-size: 14px; border-radius: 4px; }
+        .section-title { background: #eaeded; padding: 10px 15px; font-size: 18px; font-weight: bold; color: #34495e; margin-top: 30px; margin-bottom: 20px; border-radius: 6px; }
+        .question { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .question p { font-weight: 600; margin-bottom: 8px; font-size: 15px; }
+        .options { display: flex; justify-content: space-between; font-size: 13px; color: #666; max-width: 400px; }
+        .options label { cursor: pointer; text-align: center; flex: 1; }
+        .options input { display: block; margin: 0 auto 4px auto; }
+        .submit-btn { display: block; width: 100%; background: #3498db; color: white; border: none; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 40px; transition: background 0.3s; }
+        .submit-btn:hover { background: #2980b9; }
+        #result { display: none; margin-top: 40px; padding: 30px; background: #e8f8f5; border: 2px solid #2ecc71; border-radius: 8px; }
+        .score-box { display: flex; justify-content: space-around; margin: 20px 0; text-align: center; flex-wrap: wrap; }
+        .score-item { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); flex: 1; min-width: 140px; margin: 5px; }
+        .score-num { font-size: 24px; font-weight: bold; color: #27ae60; }
+        .dimension-explanation { margin-top: 20px; border-top: 1px dashed #bdc3c7; padding-top: 20px; }
+        .dimension-item { margin-bottom: 15px; }
+        .dimension-item strong { color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>属灵生命自测问卷</h1>
+    <div class="instructions">
+        <strong>填表说明：</strong>本问卷没有标准答案，旨在协助我们觉察自己目前在不同生活切面中的习惯与倾向。<br>
+        请根据你<strong>过去一个月</strong>最自然的内心倾向或实际行动打分。<br>
+        评分标准：1分 = 非常不符合；2分 = 较少符合；3分 = 一般/有时符合；4分 = 比较符合；5分 = 非常符合。
+    </div>
+
+    <form id="quizForm">
+        <!-- 模块一 (中性化标题) -->
+        <div class="section-title">模块一：信仰生活偏好（一）</div>
+        <div id="q-head"></div>
+
+        <!-- 模块二 (中性化标题) -->
+        <div class="section-title">模块二：信仰生活偏好（二）</div>
+        <div id="q-heart"></div>
+
+        <!-- 模块三 (中性化标题) -->
+        <div class="section-title">模块三：信仰生活偏好（三）</div>
+        <div id="q-hand"></div>
+
+        <!-- 模块四 (中性化标题) -->
+        <div class="section-title">模块四：信仰生活偏好（四）</div>
+        <div id="q-home"></div>
+
+        <button type="button" class="submit-btn" onclick="calculateScore()">提交并查看我的状态统计与解析</button>
+    </form>
+
+    <div id="result">
+        <h2>📊 你的测试结果与全人生命状态解析</h2>
+        <div class="score-box">
+            <div class="score-item"><div>维度一 (Head)</div><div class="score-num" id="scoreHead">0</div><div style="font-size:12px;color:#666">满分 40分</div></div>
+            <div class="score-item"><div>维度二 (Heart)</div><div class="score-num" id="scoreHeart">0</div><div style="font-size:12px;color:#666">满分 40分</div></div>
+            <div class="score-item"><div>维度三 (Hand)</div><div class="score-num" id="scoreHand">0</div><div style="font-size:12px;color:#666">满分 40分</div></div>
+            <div class="score-item"><div>维度四 (Home)</div><div class="score-num" id="scoreHome">0</div><div style="font-size:12px;color:#666">满分 40分</div></div>
+        </div>
+        <div id="analysisText" style="margin-top: 20px; font-size: 15px; line-height: 1.8;"></div>
+        
+        <div class="dimension-explanation">
+            <h3>💡 维度解析对照表（交卷后解锁）：</h3>
+            <div class="dimension-item"><strong>🧠 维度一 = Head（真理与理智）</strong>：反映你对真理架构、神学逻辑以及理性思辨的重视程度。分数高者是教会守护真理的重要守望者。</div>
+            <div class="dimension-item"><strong>❤️ 维度二 = Heart（情感与内在）</strong>：反映你对内心觉察、独处静默以及情感体验的重视程度。分数高者对神的同在与情绪敏锐。</div>
+            <div class="dimension-item"><strong>👐 维度三 = Hand（事工与行动）</strong>：反映你对信仰实践、事工果效以及责任担当的重视程度。分数高者行动力强，是支撑教会运转的核心。</div>
+            <div class="dimension-item"><strong>🏠 维度四 = Home (群体与关系)</strong>：反映你对属灵家庭、彼此牧养以及人际连结的重视程度。分数高者极具家文化与关系导向。</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = {
+        head: [
+            "我期待在聚会中听到扎实的解经和神学架构，若缺乏真理深度会觉得不够解渴。",
+            "面对生活中的难题，我习惯先梳理清晰的圣经原则，通过客观的逻辑分析来做决定。",
+            "遇到信仰低谷时，我通常会去阅读经典神学书籍或聆听深度的释经讲座来重新得力。",
+            "在小组里我很享受大家一起探讨经文细节和神学议题，这比单纯生活分享更有热情。",
+            "比起富有感染力的情感表达，我更能在严谨、有逻辑的真理教导中感受到力量。",
+            "对我来说，理清一个复杂的教义并掌握其逻辑，是信仰成长极其关键的一步。",
+            "当听到不够准确的教导或偏差观点时，我会觉得有责任去澄清，以保持真理纯正。",
+            "面对压力或负面情绪时，我习惯用圣经宣告来梳理思维，帮助自己回归理性。"
+        ],
+        heart: [
+            "我习惯在日程中安排一段安静独处的时间，不带任何代祷或服侍准备，单纯静默。",
+            "在祷告中，我很自然地向神表达最真实的情绪，并觉察这些情绪背后的状态。",
+            "在敬拜或个人灵修中，我非常看重内心的感动，期待在情感上有真实深刻的交流。",
+            "在做重大决定时，除了客观分析，我非常看重在安静中体会内心的平安感。",
+            "我常常能在日常生活细节中（如散步、一顿饭）敏锐地觉察到神的同在和心意。",
+            "我对‘天父儿女’的身份有深切的内心确据，这让我在面对挫折时内心容易平稳。",
+            "读经时我喜欢在某一句经文上长时间停留、反复默想，留意它如何触动内心。",
+            "我的祷告常常包含一段安静倾听的时间，比起说话，我很享受在静默中与神同处。"
+        ],
+        hand: [
+            "我非常看重信仰的实践性，听道或查经后总希望能总结出具体可执行的应用。",
+            "我看重服侍的责任与果效，在带领事工时会设定明确目标并努力高质量完成。",
+            "当遇到生命的低谷或压力时，投入具体的服侍或工作常常能帮助我找回状态。",
+            "我的祷告主要集中在具体的祈求上，求神成就教会事工或生活中的具体难处。",
+            "我是一个行动力较强的人，如果让我完全停下来休息、什么都不做会不适应。",
+            "当我能够为主多结果子、顺利完成各项事工时，我会感受到极大的属灵满足。",
+            "看到教会哪里有破口或无人承担的服侍，我通常会主动补位，认为这是责任。",
+            "我的日程常常被教会事工填满，虽然有时疲累，但我认为这是委身的表现。"
+        ],
+        home: [
+            "对我来说教会最吸引我的是‘属灵的家’的氛围，我极其看重与肢体的紧密连结。",
+            "遇到重大挑战或决定时，我通常会寻求牧者或属灵同伴的建议，一起讨论代祷。",
+            "在小组里我最看重的是大家能够敞开分享生活，彼此建立深度的信任关系。",
+            "我认为弟兄姊妹一起吃饭、喝茶、陪伴彼此，和查经聚会一样重要。",
+            "比起独自灵修，我在参加集体敬拜、祷告会或小组互动时更容易获得动力。",
+            "为了维持小组里和睦的氛围，我有时倾向保留不同意见，认为关系合一更重要。",
+            "如果推行某项事工计划可能会影响同工感情，我会建议放慢脚步优先处理关系。",
+            "如果一段时间没有和属灵同伴深入交流，仅仅参加主日，我会觉得生活缺了一大块。"
+        ]
+    };
+
+    function renderQuestions() {
+        for (let key in questions) {
+            let container = document.getElementById('q-' + key);
+            let html = '';
+            questions[key].forEach((q, index) => {
+                let qNum = index + 1;
+                html += `<div class="question">
+                    <p>${qNum}. ${q}</p>
+                    <div class="options">`;
+                for(let i=1; i<=5; i++) {
+                    html += `<label><input type="radio" name="${key}_${index}" value="${i}" required>${i}分</label>`;
+                }
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+    }
+
+    function calculateScore() {
+        let scores = { head: 0, heart: 0, hand: 0, home: 0 };
+        let isValid = true;
+
+        for (let key in questions) {
+            for (let i = 0; i < questions[key].length; i++) {
+                let radios = document.getElementsByName(`${key}_${i}`);
+                let val = 0;
+                for (let r of radios) {
+                    if (r.checked) { val = parseInt(r.value); break; }
+                }
+                if (val === 0) { isValid = false; }
+                scores[key] += val;
+            }
+        }
+
+        if (!isValid) {
+            alert("请完整回答所有题目后再提交！");
+            return;
+        }
+
+        document.getElementById('scoreHead').innerText = scores.head;
+        document.getElementById('scoreHeart').innerText = scores.heart;
+        document.getElementById('scoreHand').innerText = scores.hand;
+        document.getElementById('scoreHome').innerText = scores.home;
+
+        let maxKey = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+        let names = { head: "维度一 (Head / 真理与理智)", heart: "维度二 (Heart / 情感与内在)", hand: "维度三 (Hand / 事工与行动)", home: "维度四 (Home / 群体与关系)" };
+        
+        let analysis = `<strong>你的最高得分倾向是：${names[maxKey]}</strong><br>`;
+        if(maxKey === 'hand' && scores.heart < 25) {
+            analysis += `⚠️ <strong>特别关注：</strong>你的“事工与行动”得分较高，但“情感与内在”相对较低，这可能意味着你目前在服侍中比较容易处于透支状态，建议多留出空间操练内在安息。`;
+        } else {
+            analysis += `全人的灵命塑造，需要让圣灵（Holy Spirit）在中心引导，使我们的脑、心、手、家达到健康的动态平衡！`;
+        }
+        document.getElementById('analysisText').innerHTML = analysis;
+
+        document.getElementById('result').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('result').offsetTop, behavior: 'smooth' });
+    }
+
+    window.onload = renderQuestions;
+</script>
+
+</body>
+</html>
